@@ -1,0 +1,182 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8m2n4xhqwpk9"]
+
+[ext_resource type="Script" path="res://scripts/desk_scene.gd" id="1_desk"]
+[ext_resource type="Theme" uid="uid://d3k8m2nxhqwpk" path="res://resources/theme.tres" id="2_theme"]
+[ext_resource type="Shader" path="res://shaders/data_rain.gdshader" id="3_data_rain"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rain"]
+shader = ExtResource("3_data_rain")
+shader_parameter/speed = 0.8
+shader_parameter/density = 0.25
+shader_parameter/brightness = 0.8
+shader_parameter/primary_color = Color(0, 0.94902, 1, 1)
+shader_parameter/secondary_color = Color(0, 0.4, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.00784314, 0.0392157, 0.0627451, 1)
+
+[node name="DeskScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_desk")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00784314, 0.0392157, 0.0627451, 1)
+
+[node name="DataRainLayer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_rain")
+color = Color(1, 1, 1, 1)
+
+[node name="MainLayout" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout"]
+layout_mode = 2
+
+[node name="TopStatusBar" type="PanelContainer" parent="MainLayout/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainLayout/VBoxContainer/TopStatusBar"]
+layout_mode = 2
+
+[node name="ResourcesContainer" type="HBoxContainer" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 40
+
+[node name="BlackBudget" type="HBoxContainer" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer/ResourcesContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer/ResourcesContainer/BlackBudget"]
+layout_mode = 2
+text = "黑金"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer/ResourcesContainer/BlackBudget"]
+layout_mode = 2
+text = "$50,000"
+horizontal_alignment = 1
+
+[node name="PoliticalCapital" type="HBoxContainer" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer/ResourcesContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer/ResourcesContainer/PoliticalCapital"]
+layout_mode = 2
+text = "政治筹码"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer/ResourcesContainer/PoliticalCapital"]
+layout_mode = 2
+text = "75"
+horizontal_alignment = 1
+
+[node name="Plausibility" type="HBoxContainer" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer/ResourcesContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer/ResourcesContainer/Plausibility"]
+layout_mode = 2
+text = "可否认性"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer/ResourcesContainer/Plausibility"]
+layout_mode = 2
+text = "100"
+horizontal_alignment = 1
+
+[node name="DateTimeContainer" type="HBoxContainer" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="DateLabel" type="Label" parent="MainLayout/VBoxContainer/TopStatusBar/HBoxContainer/DateTimeContainer"]
+layout_mode = 2
+text = "Day 1"
+horizontal_alignment = 2
+
+[node name="ContentArea" type="HBoxContainer" parent="MainLayout/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="LeftAgentPanel" type="PanelContainer" parent="MainLayout/VBoxContainer/ContentArea"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/VBoxContainer/ContentArea/LeftAgentPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainLayout/VBoxContainer/ContentArea/LeftAgentPanel/VBoxContainer"]
+layout_mode = 2
+text = "特工简报"
+horizontal_alignment = 1
+
+[node name="AgentList" type="VBoxContainer" parent="MainLayout/VBoxContainer/ContentArea/LeftAgentPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="CenterHoloMap" type="PanelContainer" parent="MainLayout/VBoxContainer/ContentArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/VBoxContainer/ContentArea/CenterHoloMap"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainLayout/VBoxContainer/ContentArea/CenterHoloMap/VBoxContainer"]
+layout_mode = 2
+text = "全球突触 - Global Synapse"
+horizontal_alignment = 1
+
+[node name="MapContainer" type="Control" parent="MainLayout/VBoxContainer/ContentArea/CenterHoloMap/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RightCommandPanel" type="PanelContainer" parent="MainLayout/VBoxContainer/ContentArea"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/VBoxContainer/ContentArea/RightCommandPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainLayout/VBoxContainer/ContentArea/RightCommandPanel/VBoxContainer"]
+layout_mode = 2
+text = "量子链路"
+horizontal_alignment = 1
+
+[node name="CommandList" type="VBoxContainer" parent="MainLayout/VBoxContainer/ContentArea/RightCommandPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10

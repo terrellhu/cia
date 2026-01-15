@@ -1,0 +1,123 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpoi_detail_panel"]
+
+[ext_resource type="Script" path="res://scripts/components/poi_detail_panel.gd" id="1_script"]
+[ext_resource type="StyleBoxFlat" uid="uid://bk2m4nxhqwpk8" path="res://resources/styles/glass_panel.tres" id="2_glass"]
+
+[node name="POIDetailPanel" type="PanelContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 200.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("2_glass")
+script = ExtResource("1_script")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "POI Name"
+theme_override_font_sizes/font_size = 18
+
+[node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer/Header"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "✕"
+
+[node name="Separator1" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="StatsContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StabilityLabel" type="Label" parent="MarginContainer/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "稳定性: 50%"
+theme_override_font_sizes/font_size = 12
+
+[node name="StabilityBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/StatsContainer"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+value = 50.0
+show_percentage = false
+
+[node name="USPresenceLabel" type="Label" parent="MarginContainer/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "美国影响力: 20%"
+theme_override_font_sizes/font_size = 12
+
+[node name="USPresenceBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/StatsContainer"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+value = 20.0
+show_percentage = false
+
+[node name="HeatLabel" type="Label" parent="MarginContainer/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "热度: 30%"
+theme_override_font_sizes/font_size = 12
+
+[node name="HeatBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/StatsContainer"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+value = 30.0
+show_percentage = false
+
+[node name="Separator2" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MissionLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "选择任务类型:"
+theme_override_font_sizes/font_size = 14
+
+[node name="MissionButtons" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Separator3" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="AgentAssignment" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="AgentLabel" type="Label" parent="MarginContainer/VBoxContainer/AgentAssignment"]
+layout_mode = 2
+text = "指派特工 (拖拽至此):"
+theme_override_font_sizes/font_size = 14
+
+[node name="AgentSlot" type="PanelContainer" parent="MarginContainer/VBoxContainer/AgentAssignment"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Placeholder" type="Label" parent="MarginContainer/VBoxContainer/AgentAssignment/AgentSlot"]
+layout_mode = 2
+text = "[ 空 ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartMissionButton" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+disabled = true
+text = "请选择任务和特工"

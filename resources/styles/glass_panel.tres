@@ -1,0 +1,16 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://bk2m4nxhqwpk8"]
+
+[resource]
+resource_name = "GlassPanel"
+bg_color = Color(0.00784314, 0.0392157, 0.0627451, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.94902, 1, 0.4)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0.94902, 1, 0.15)
+shadow_size = 8

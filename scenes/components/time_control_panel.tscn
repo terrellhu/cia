@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctime_control_panel"]
+
+[ext_resource type="Script" path="res://scripts/components/time_control_panel.gd" id="1_script"]
+[ext_resource type="StyleBoxFlat" uid="uid://bk2m4nxhqwpk8" path="res://resources/styles/glass_panel.tres" id="2_glass"]
+
+[node name="TimeControlPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(300, 50)
+theme_override_styles/panel = ExtResource("2_glass")
+script = ExtResource("1_script")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="DayLabel" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "Day 1"
+theme_override_font_sizes/font_size = 18
+
+[node name="Separator" type="VSeparator" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="MissionsLabel" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "无活跃任务"
+theme_override_font_sizes/font_size = 12
+
+[node name="PauseButton" type="Button" parent="HBoxContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "⏸"
+
+[node name="AdvanceButton" type="Button" parent="HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "下一天 ▶"
